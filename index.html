@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My portfolio</title>
+    <link rel="stylesheet" href="Styles/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <span class="nav-logo">My Online Portfolio</span>
+        <ul class="nav-links">
+            <li><a href="#ChangeZone" class="nav-link">Accueil</a></li>
+            <li><a href="#competences" class="nav-link">Compétences</a></li>
+            <li><a href="#projets" class="nav-link">Projets</a></li>
+            <li><a href="#contact" class="nav-link">Contacts</a></li>
+        </ul>
+    </nav>
+    <section id="ChangeZone" class="hero">
+        <div class="hero-text">
+            <h1 id="ProfileTitle">Louni Elyas</h1>
+            <h2 id="typewriter"></h2>   
+            <p id="ProfileDescription">Passionné de Data et d'IA, je maîtrise Python, statistiques et automatisation pour transformer des données en décisions concrètes.</p>
+            <div>
+            <button id="ChangeProfileBtn" type="button">Change Profile</button>
+        </div>
+        </div>
+        <div id ="ProfileImage" class="hero-image">
+            <video width="500" height="550" autoplay loop>
+                <source src="Images/Samourai Avatar.mp4" type="video/mp4">
+            </video>
+
+        </div>
+    </section>
+
+    <section id="competences" class="skills fade-in">
+        <h2>Compétences</h2> 
+
+        <div class="badges">
+            <span class="bdg">HTML</span>
+            <span class="bdg">CSS</span>
+            <span class="bdg">Javascript</span>
+            <span class="bdg">Python</span>
+            <span class="bdg">Github</span>
+            <span class="bdg">n8n</span>
+            <span class="bdg">Manger Dormir</span>
+            <span class="bdg">Le reste</span>
+        </div>
+        <p id="selectedSkill">Select a skill</p>
+
+    </section>
+
+    <section class="infos fade-in">
+        <div class="info-box">
+            <h2 class="titre-info">Hobbies</h2>
+            <ul class="list-box">
+                <li>🎮 Gaming</li>
+                <li>⚽ Football</li>
+                <li>📖 Lecture</li>
+                <li>📚 Mangas</li>
+            </ul>
+        </div>
+        <div class="info-box">
+            <h2 class="titre-info">Langues</h2>
+            <ul class="list-box">
+                <li>🇫🇷 Français</li>
+                <li>🇬🇧 Anglais</li>
+                <li>🇩🇿 Arabe</li>
+                <li>🏔️ Kabyle</li>
+            </ul>
+        </div>
+    </section>
+    <section id="projets" class="projects fade-in">
+        <h2>Projects</h2>
+        <div class="project-grid">
+             <div class="project-card">
+                <img src="Images/Capture d'écran 2026-03-05 141505.png"  alt="Projet foot amateur" />
+                <h3>CoachFlow</h3>
+                <p>Outil pour coach de football amateur qui automatise le processus de convocation et de gestion de l'assiduité</p>
+             </div>
+             <div class="project-card">
+                <img src="Images/gemini dark.png"  alt="Image projet immobilier"/>
+                <h3>ImmoPredict (en cours) </h3>
+                <p>Site Web propulsé par Python et du Machine Learning afin de traduire les données immobiliére DVF en prospect des prix de l'immobilier en France</p>
+             </div>
+             <div class="project-card">
+                <img src="Images/ChatGPT Image 5 mars 2026, 14_51_13.png" alt="Projet ECOIA" />
+                <h3>EcoIA (en cours)</h3>
+                <p>EcoIA Tracker est un dashboard web qui convertit vos sessions d'IA en équivalences concrètes (CO₂, minutes de douche, m² chauffés) pour rendre visible l'impact carbone invisible de votre usage numérique quotidien.</p>
+             </div>
+
+        </div>
+    </section>
+    <section id="contact" class="contact fade-in">
+        <h2>Contacts</h2>
+        <p class="contact-subtitle">Disponible pour des opportunités en Data Analyse / Data Science (Stage et/ou Alternance )</p>
+        <div class="contacts-links">
+            <a href="mailto:lounielyas709@gmail.com" class="contact-btn">
+                📧 Email
+            </a>
+            <a href="https://www.linkedin.com/in/elyaslouni/" class="contact-btn">
+                💼 LinkedIn
+            </a>
+            <a href="https://github.com/lounielyas709-stack" class="contact-btn">
+                🐙 GitHub
+            </a>
+        </div>
+    </section>
+    <footer>
+        <p>© 2026 Louni Elyas</p>
+    </footer>
+    <script src="script.js" >s</script>
+    
+</body>
+</html>
