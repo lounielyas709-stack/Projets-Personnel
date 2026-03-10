@@ -8,35 +8,45 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
+
+    <!-- navbar fixe en haut, reste visible au scroll -->
     <nav class="navbar">
         <span class="nav-logo">My Online Portfolio</span>
         <ul class="nav-links">
             <li><a href="#ChangeZone" class="nav-link">Accueil</a></li>
             <li><a href="#competences" class="nav-link">Compétences</a></li>
+            <li><a href="#infos" class="nav-link">Infos</a></li>
             <li><a href="#projets" class="nav-link">Projets</a></li>
             <li><a href="#contact" class="nav-link">Contacts</a></li>
         </ul>
+        <!-- bouton pour switcher entre dark et light mode -->
+        <button id="themeToggle">☀️</button>
     </nav>
+
+    <!-- section d'accueil avec le profil -->
     <section id="ChangeZone" class="hero">
         <div class="hero-text">
             <h1 id="ProfileTitle">Louni Elyas</h1>
-            <h2 id="typewriter"></h2>   
+            <!-- le texte s'écrit lettre par lettre via le typewriter en JS -->
+            <h2 id="typewriter"></h2>
             <p id="ProfileDescription">Passionné de Data et d'IA, je maîtrise Python, statistiques et automatisation pour transformer des données en décisions concrètes.</p>
-            <div>
-            <button id="ChangeProfileBtn" type="button">Change Profile</button>
+            <!-- boutons pour naviguer entre les profils -->
+            <div class="profile-btns">
+                <button id="PrevProfileBtn" type="button">← Précédent</button>
+                <button id="NextProfileBtn" type="button">→ Suivant</button>
+            </div>
         </div>
-        </div>
-        <div id ="ProfileImage" class="hero-image">
+        <!-- image ou vidéo du profil, remplacée dynamiquement en JS -->
+        <div id="ProfileImage" class="hero-image">
             <video width="500" height="550" autoplay loop>
                 <source src="Images/Samourai Avatar.mp4" type="video/mp4">
             </video>
-
         </div>
     </section>
 
+    <!-- section compétences avec badges cliquables -->
     <section id="competences" class="skills fade-in">
-        <h2>Compétences</h2> 
-
+        <h2>Compétences</h2>
         <div class="badges">
             <span class="bdg">HTML</span>
             <span class="bdg">CSS</span>
@@ -47,11 +57,13 @@
             <span class="bdg">Manger Dormir</span>
             <span class="bdg">Le reste</span>
         </div>
+        <!-- affiche le badge sélectionné et le compteur de clics -->
         <p id="selectedSkill">Select a skill</p>
-
+        <p id="skillCounter">Nombre de skills cliqués : 0</p>
     </section>
 
-    <section class="infos fade-in">
+    <!-- hobbies et langues côte à côte -->
+    <section id="infos" class="infos fade-in">
         <div class="info-box">
             <h2 class="titre-info">Hobbies</h2>
             <ul class="list-box">
@@ -71,46 +83,81 @@
             </ul>
         </div>
     </section>
+
+    <!-- projets — 3 colonnes + 1 centré -->
     <section id="projets" class="projects fade-in">
         <h2>Projects</h2>
         <div class="project-grid">
-             <div class="project-card">
-                <img src="Images/Capture d'écran 2026-03-05 141505.png"  alt="Projet foot amateur" />
+            <div class="project-card">
+                <img src="Images/Capture d'écran 2026-03-05 141505.png" alt="Projet foot amateur" />
                 <h3>CoachFlow</h3>
-                <p>Outil pour coach de football amateur qui automatise le processus de convocation et de gestion de l'assiduité</p>
-             </div>
-             <div class="project-card">
-                <img src="Images/gemini dark.png"  alt="Image projet immobilier"/>
-                <h3>ImmoPredict (en cours) </h3>
-                <p>Site Web propulsé par Python et du Machine Learning afin de traduire les données immobiliére DVF en prospect des prix de l'immobilier en France</p>
-             </div>
-             <div class="project-card">
+                <p>Outil pour coach de football amateur qui automatise le processus de convocation et de gestion de l'assiduité.</p>
+            </div>
+            <div class="project-card">
+                <img src="Images/gemini dark.png" alt="Image projet immobilier" />
+                <h3>ImmoPredict (en cours)</h3>
+                <p>Site Web propulsé par Python et du Machine Learning afin de traduire les données immobilière DVF en prospect des prix de l'immobilier en France.</p>
+            </div>
+            <div class="project-card">
                 <img src="Images/ChatGPT Image 5 mars 2026, 14_51_13.png" alt="Projet ECOIA" />
                 <h3>EcoIA (en cours)</h3>
                 <p>EcoIA Tracker est un dashboard web qui convertit vos sessions d'IA en équivalences concrètes (CO₂, minutes de douche, m² chauffés) pour rendre visible l'impact carbone invisible de votre usage numérique quotidien.</p>
-             </div>
-
+            </div>
+            <!-- 4ème projet centré seul sur sa ligne via CSS -->
+            <div class="project-card">
+                <img src="Images/Projet-fictif.jpg" alt="Description du projet" />
+                <h3>ETLFlow</h3>
+                <p>Pipeline automatisé de collecte et nettoyage de données open data gouvernementales.</p>
+            </div>
         </div>
     </section>
+
+    <!-- avis de collaborateurs -->
+    <section id="testimonials" class="testimonials fade-in">
+        <h2>Testimonials</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-comment">"Elyas est quelqu'un de rigoureux et passionné, ses analyses sont toujours claires et pertinentes."</p>
+                <h3 class="testimonial-name">— Anonyme</h3>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-comment">"Très bon collaborateur, toujours à l'écoute et force de proposition sur les projets data."</p>
+                <h3 class="testimonial-name">— Anonyme</h3>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-comment">"Une vraie curiosité pour l'IA et la data, avec une capacité à vulgariser des sujets complexes."</p>
+                <h3 class="testimonial-name">— Anonyme</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- formulaire de contact + liens LinkedIn/GitHub -->
     <section id="contact" class="contact fade-in">
         <h2>Contacts</h2>
-        <p class="contact-subtitle">Disponible pour des opportunités en Data Analyse / Data Science (Stage et/ou Alternance )</p>
+        <p class="contact-subtitle">Disponible pour des opportunités en Data Analyse / Data Science (Stage et/ou Alternance)</p>
+        <div class="contact-form">
+            <div class="form-group">
+                <input type="text" id="subjectInput" placeholder="Sujet" class="form-input" />
+                <span class="form-error" id="subjectError"></span>
+            </div>
+            <div class="form-group">
+                <textarea id="messageInput" placeholder="Message" class="form-input" rows="5"></textarea>
+                <span class="form-error" id="messageError"></span>
+            </div>
+            <button id="sendEmailBtn">📧 Send Email</button>
+        </div>
+        <!-- liens directs vers les réseaux -->
         <div class="contacts-links">
-            <a href="mailto:lounielyas709@gmail.com" class="contact-btn">
-                📧 Email
-            </a>
-            <a href="https://www.linkedin.com/in/elyaslouni/" class="contact-btn">
-                💼 LinkedIn
-            </a>
-            <a href="https://github.com/lounielyas709-stack" class="contact-btn">
-                🐙 GitHub
-            </a>
+            <a href="https://www.linkedin.com/in/elyaslouni/" class="contact-btn">💼 LinkedIn</a>
+            <a href="https://github.com/lounielyas709-stack" class="contact-btn">🐙 GitHub</a>
         </div>
     </section>
+
     <footer>
         <p>© 2026 Louni Elyas</p>
     </footer>
-    <script src="script.js" >s</script>
-    
+
+    <script src="script.js"></script>
+
 </body>
 </html>

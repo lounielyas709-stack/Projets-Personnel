@@ -1,30 +1,131 @@
+/* ===== variables globales ===== */
+/* toutes les couleurs sont ici, facile à modifier */
+:root {
+    --text-color: white;
+    --bg-image: url("../Images/v1016-b-09.jpg");
+    --navbar-bg: rgba(10, 10, 20, 0.85);
+    --card-bg: rgba(100, 120, 255, 0.03);
+    --card-border: rgba(100, 120, 255, 0.2);
+    --skill-display-bg: transparent;
+    --nav-link-color: rgba(255, 255, 255, 0.7);
+    --contact-subtitle-color: rgba(255, 255, 255, 0.5);
+    --footer-color: rgba(255, 255, 255, 0.2);
+    --btn-color: white;
+}
+
+/* mode clair — même principe, juste des couleurs différentes */
+:root.light {
+    --text-color: #111;
+    --bg-image: url("../Images/fond-blanc.jpg");
+    --navbar-bg: rgba(255, 255, 255, 0.85);
+    --card-bg: rgba(255, 255, 255, 0.6);
+    --card-border: rgba(60, 90, 200, 0.3);
+    --skill-display-bg: rgba(255,255,255,0.5);
+    --nav-link-color: rgba(0, 0, 0, 0.7);
+    --contact-subtitle-color: rgba(0, 0, 0, 0.5);
+    --footer-color: rgba(0, 0, 0, 0.4);
+    --btn-color: #111;
+}
+
+/* ===== base ===== */
 body {
-    padding-top: 60px ;
+    padding-top: 60px;
     margin: 0;
     font-family: 'Inter', sans-serif;
-    background-image: url("..//Images/v1016-b-09.jpg");
+    background-image: var(--bg-image);
     background-size: cover;
     background-attachment: fixed;
     overflow-x: hidden;
-    background-position: 0% 40%; 
-    color: white;
+    background-position: 0% 40%;
+    color: var(--text-color);
 }
+
+h1, h2, h3 {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* ===== navbar ===== */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    background: var(--navbar-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(100, 120, 255, 0.2);
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+.nav-logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    color: var(--nav-link-color);
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: #6477ff;
+}
+
+/* lien actif au scroll */
+.nav-link.active {
+    color: cornflowerblue;
+    text-shadow: 0 0 8px #6477ff, 0 0 20px #6477ff;
+    font-weight: bold;
+}
+
+/* bouton dark/light dans la navbar */
+#themeToggle {
+    background: transparent;
+    border: 2px solid cornflowerblue;
+    border-radius: 12px;
+    color: var(--btn-color);
+    padding: 8px 14px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#themeToggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 10px #6477ff;
+}
+
+/* ===== hero ===== */
 .hero {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 40px;
-    margin: 40px;  
+    margin: 40px;
 }
 
-.hero-image img{
+.hero-image img {
     height: 500px;
     width: 500px;
     max-width: 100%;
     border-radius: 50%;
 }
 
-.hero-image video{
+.hero-image video {
     height: 500px;
     width: 500px;
     max-width: 100%;
@@ -40,16 +141,51 @@ body {
     line-height: 30px;
     margin: 0%;
 }
+
 .hero-text h1 {
     font-size: 60px;
     margin: 0 0 15px 0;
-    text-decoration: solid;
 }
 
 .hero-text h2 {
     font-size: 45px;
 }
 
+/* boutons précédent / suivant */
+.profile-btns {
+    display: flex;
+    gap: 16px;
+    margin-top: 45px;
+}
+
+#PrevProfileBtn, #NextProfileBtn {
+    background: transparent;
+    border: 2px solid cornflowerblue;
+    border-radius: 12px;
+    color: var(--btn-color);
+    padding: 10px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#PrevProfileBtn:hover, #NextProfileBtn:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 0 5px #6477ff,
+        0 0 15px #6477ff,
+        0 0 30px #6477ff;
+}
+
+/* curseur clignotant du typewriter */
+#typewriter::after {
+    content: '|';
+    color: cornflowerblue;
+    animation: blink 0.8s infinite;
+}
+
+/* ===== compétences ===== */
 .skills {
     padding: 60px;
 }
@@ -58,26 +194,66 @@ body {
     font-size: 50px;
     text-align: center;
 }
+
 .badges {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 25px;
 }
 
-.bdg{
-    border: 2px solid black;
+.bdg {
+    border: 2px solid cornflowerblue;
     border-radius: 16px;
-    border-color: cornflowerblue;
     padding: 20px;
     text-align: center;
     font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
+.bdg:hover {
+    transform: translateY(-3px);
+    border-color: #6477ff;
+    box-shadow:
+        0 0 5px #6477ff,
+        0 0 15px #6477ff,
+        0 0 30px #6477ff,
+        0 0 60px rgba(100, 120, 255, 0.4);
+    text-shadow: 0 0 8px #6477ff, 0 0 20px #6477ff;
+    color: #fff;
+}
+
+.bdg:active {
+    transform: translate(0px) scale(0.97);
+}
+
+.bdg.selected {
+    background-color: rgba(100, 120, 255, 0.4);
+}
+
+#selectedSkill {
+    font-size: 25px;
+    text-align: center;
+    border: 2px solid cornflowerblue;
+    border-radius: 16px;
+}
+
+#skillCounter {
+    text-align: center;
+    font-size: 16px;
+    color: var(--text-color);
+    margin-top: 10px;
+    letter-spacing: 0.05em;
+    opacity: 0.5;
+}
+
+/* ===== infos (hobbies & langues) ===== */
 .infos {
     display: flex;
-    gap: 350px;
+    gap: 60px;
     justify-content: center;
     padding: 40px 60px;
+    min-height: 200px;
 }
 
 .infos ul {
@@ -87,13 +263,14 @@ body {
 .info-box {
     flex: 1;
     max-width: 300px;
-    background: rgba(100, 120, 255, 0.03);
-    border: 1px solid rgba(100, 120, 255, 0.2);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
     border-radius: 16px;
     padding: 30px;
     text-align: center;
     transition: box-shadow 0.3s ease;
 }
+
 .info-box:hover {
     box-shadow: 0 0 20px rgba(100, 120, 255, 0.2);
 }
@@ -103,6 +280,7 @@ body {
     margin-bottom: 20px;
     color: cornflowerblue;
 }
+
 .list-box {
     list-style: none;
     padding: 0;
@@ -115,6 +293,7 @@ body {
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
+/* ===== projets ===== */
 .projects h2 {
     font-size: 60px;
     text-align: center;
@@ -124,6 +303,12 @@ body {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 25px;
+    justify-items: center;
+}
+
+/* le 4ème projet est centré tout seul sur sa ligne */
+.project-card:last-child {
+    grid-column: 2;
 }
 
 .project-grid img {
@@ -147,95 +332,53 @@ body {
     font-size: 16px;
 }
 
-.profile {
-    display: flex;
-    align-items: center;
-}
-.img-profile {
-    border-radius: 25%;
-    display: flex;
-    align-items: center;
-}
-
-.profile-text {
+/* ===== testimonials ===== */
+.testimonials {
+    padding: 80px 60px;
     text-align: center;
 }
 
-#selectedSkill {
-    font-size: 25px ;
-    text-align: center;
-    border: 2px solid cornflowerblue;
+.testimonials h2 {
+    font-size: 50px;
+    margin-bottom: 50px;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.testimonial-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
     border-radius: 16px;
+    padding: 30px;
+    text-align: left;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
-.bdg {
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(100, 120, 255, 0.3);
 }
 
-.bdg:hover {
-    transform: translateY(-3px);
-    border-color: #6477ff;
-    box-shadow: 
-    0 0 5px #6477ff,
-    0 0 15px #6477ff,
-    0 0 30px #6477ff,
-    0 0 60px rgba(100, 120, 255, 0.4);
-    text-shadow: 0 0 8px #6477ff, 0 0 20px #6477ff;
-    color: #fff;
+.testimonial-comment {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-color);
+    margin-bottom: 20px;
 }
 
-.bdg:active {
-    transform: translate(0px) scale(0.97) ;
+.testimonial-name {
+    font-size: 16px;
+    color: cornflowerblue;
 }
 
-.bdg.selected {
-    background-color: rgba(100, 120, 255, 0.4);
-}
-
-.navbar {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px 40px;
-    background: rgba(10, 10, 20, 0.85);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(100, 120, 255, 0.2);
-    z-index: 1000;
-    box-sizing: border-box;
-}
-
-.nav-logo {
-    font-size: 20px;
-    font-weight: bold;
-    color: #fff;
-}
-
-.nav-links {
-    list-style: none;
-    display: flex;
-    gap: 40px;
-    margin: 0;
-    padding: 0;
-}
-
-.nav-links a {
-    color: rgba(255, 255, 255, 0.7);
-    text-decoration: none;
-    font-size: 15px;
-    transition: color 0.2s ease;
-}
-
-.nav-links a:hover {
-    color: #6477ff;
-}
-
+/* ===== contact ===== */
 .contact {
     text-align: center;
-    padding:  120px 40px;
+    padding: 120px 40px;
 }
 
 .contact h2 {
@@ -245,8 +388,69 @@ body {
 
 .contact-subtitle {
     font-size: 25px;
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--contact-subtitle-color);
     margin-bottom: 60px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.form-group {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-input {
+    background: var(--card-bg);
+    border: 2px solid cornflowerblue;
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-size: 16px;
+    color: var(--text-color);
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: box-shadow 0.2s ease;
+    resize: none;
+}
+
+.form-input:focus {
+    box-shadow: 0 0 10px #6477ff;
+}
+
+.form-error {
+    color: #ff4d4d;
+    font-size: 13px;
+    margin-top: 4px;
+    min-height: 18px;
+}
+
+#sendEmailBtn {
+    background: transparent;
+    border: 2px solid cornflowerblue;
+    border-radius: 12px;
+    color: var(--btn-color);
+    padding: 14px 40px;
+    font-size: 18px;
+    font-family: 'JetBrains Mono', monospace;
+    cursor: pointer;
+    width: auto;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin-top: 8px;
+}
+
+#sendEmailBtn:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 0 5px #6477ff,
+        0 0 15px #6477ff,
+        0 0 30px #6477ff;
 }
 
 .contacts-links {
@@ -257,48 +461,33 @@ body {
 
 .contact-btn {
     text-decoration: none;
-    color: white;
+    color: var(--btn-color);
     border: 2px solid cornflowerblue;
-    border-radius: 12px ;
+    border-radius: 12px;
     padding: 25px 45px;
     font-size: 18px;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
-    min-width: 160px; 
+    min-width: 160px;
 }
 
 .contact-btn:hover {
     transform: translateY(-5px);
-    box-shadow: 
+    box-shadow:
         0 0 5px #6477ff,
         0 0 15px #6477ff,
         0 0 30px #6477ff;
 }
 
-h1, h2, h3 {
-    font-family: 'JetBrains Mono', monospace;
+/* ===== footer ===== */
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--footer-color);
+    font-size: 13px;
+    border-top: 1px solid rgba(100, 120, 255, 0.1);
 }
 
-#ChangeProfileBtn {
-    background: transparent;
-    border: 2px solid cornflowerblue;
-    border-radius: 12px;
-    color:#fff;
-    padding: 10px 20px;
-    margin-top: 45px ;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-#ChangeProfileBtn:hover {
-    transform: translateY(-3px);
-    box-shadow: 
-        0 0 5px #6477ff,
-        0 0 15px #6477ff,
-        0 0 30px #6477ff;
-}
-
+/* ===== animations ===== */
 .fade-in {
     opacity: 0;
     transform: translateY(60px);
@@ -307,25 +496,21 @@ h1, h2, h3 {
 
 .fade-in.visible {
     opacity: 1;
-    transform: translateY(0) ;
+    transform: translateY(0);
 }
 
-#typewriter::after {
-    content: '|';
-    color: cornflowerblue;
-    animation: blink 0.8s infinte;
+/* classes utilitaires */
+.profile {
+    display: flex;
+    align-items: center;
 }
 
-.nav-link.active {
-    color: cornflowerblue;
-     text-shadow: 0 0 8px #6477ff, 0 0 20px #6477ff;
-    font-weight: bold;
+.img-profile {
+    border-radius: 25%;
+    display: flex;
+    align-items: center;
 }
 
-footer {
+.profile-text {
     text-align: center;
-    padding: 30px;
-    color: rgba(255, 255, 255, 0.2);
-    font-size: 13px;
-    border-top: 1px solid rgba(100, 120, 255, 0.1);
 }
